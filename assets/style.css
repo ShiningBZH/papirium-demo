@@ -46,3 +46,24 @@ footer { max-width: 1160px; margin: auto; border-top: 1px solid #ffffff12; paddi
   .cta { width: 100%; max-width: 360px; padding: 15px; }
   footer { flex-direction: column; text-align: center; line-height: 1.7; }
 }
+
+
+/* Compact layout for the playable demo; other pages keep their layout. */
+.demo-page > header { padding-block: 10px; }
+.demo-page .hero { width: fit-content; max-width: 100%; }
+.demo-page .hero img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(130px, 30svh, 300px);
+  object-fit: contain;
+}
+.demo-page .launch { padding-top: 8px; }
+.emulator-frame {
+  width: min(100%, 800px, 72vh);
+  width: min(100%, 800px, 72svh);
+  aspect-ratio: 4 / 3;
+  margin: 0.5rem auto;
+  background: #000;
+}
+#game { width: 100%; height: 100%; }
+.launch a.demo-download { opacity: 1; pointer-events: auto; cursor: pointer; }
