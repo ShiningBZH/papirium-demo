@@ -4,33 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080715">
-  <meta name="description" content="Discover Papirium, an independent game for SEGA Mega Drive.">
-  <title>PAPIRIUM — Mega Drive Demo</title>
+  <meta name="description"
+        content="Play the Papirium demo for SEGA Mega Drive directly in your browser.">
+  <title>PAPIRIUM — Play the Mega Drive Demo</title>
+
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/script.js" defer></script>
+
+  <style>
+    .emulator-frame {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 4 / 3;
+      margin: 1.25rem auto;
+      background: #000;
+    }
+
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+
+    .launch a.demo-download {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <header><a class="brand" href="index.html">PAPIRIUM<span>+</span></a>
-    <nav class="tabs" aria-label="Site"><a href="index.html" aria-current="page">Demo</a><a href="moves.html">Moves</a></nav>
-    <span class="platform">SEGA MEGA DRIVE</span></header>
+  <header>
+    <a class="brand" href="index.html">PAPIRIUM<span>+</span></a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html" aria-current="page">Demo</a>
+      <a href="moves.html">Moves</a>
+    </nav>
+    <span class="platform">SEGA MEGA DRIVE</span>
+  </header>
+
   <main>
-    <div class="hero"><img src="assets/papirium.jpg?v=2" alt="Papirium — A new hope is coming for SEGA Mega Drive" width="1670" height="942" fetchpriority="high"></div>
+    <div class="hero">
+      <img src="assets/papirium.jpg?v=2"
+           alt="Papirium — A new hope is coming for SEGA Mega Drive"
+           width="1670" height="942" fetchpriority="high">
+    </div>
+
     <section class="launch" aria-labelledby="title">
-      <div class="eyebrow">Demo incoming</div>
-      <h1 id="title">The countdown<br>is <span>on.</span></h1>
-      <p class="intro" id="intro">A new mission awaits on Mega Drive.</p>
-      <div class="countdown" role="timer" aria-label="Time remaining until the demo launches">
-        <div class="unit"><div class="number" id="days">--</div><span class="label">Days</span></div>
-        <div class="unit"><div class="number" id="hours">--</div><span class="label">Hours</span></div>
-        <div class="unit"><div class="number" id="minutes">--</div><span class="label">Minutes</span></div>
-        <div class="unit"><div class="number" id="seconds">--</div><span class="label">Seconds</span></div>
+      <div class="eyebrow">Official Mega Drive Demo</div>
+      <h1 id="title">Play <span>PapiRium</span></h1>
+      <p class="intro">A new mission awaits on Mega Drive.</p>
+
+      <div class="emulator-frame">
+        <div id="game"></div>
       </div>
-      <p class="date" id="release-date">DECEMBER 1, 2026 · 00:00 · PARIS TIME</p>
-      <a class="cta" id="download" role="link" aria-disabled="true">Coming soon</a>
-      <p class="note" id="status" role="status" aria-live="polite">Available on itch.io at launch.</p>
-      <noscript><p>Enable JavaScript to show the countdown and download button.</p></noscript>
+
+      <noscript>
+        <p>Enable JavaScript to play in your browser. You can still download the demo below.</p>
+      </noscript>
+
+      <p>
+        <a class="cta demo-download"
+           href="https://omebroucorp.itch.io/papirium">
+          DOWNLOAD ON ITCH.IO
+        </a>
+      </p>
     </section>
   </main>
-  <footer><span>Papirium · Taste the revolution</span><span>Independent project · Not affiliated with SEGA</span></footer>
+
+  <footer>
+    <span>Papirium · Taste the revolution</span>
+    <span>Independent project · Not affiliated with SEGA</span>
+  </footer>
+
+  <script>
+    window.EJS_player = "#game";
+    window.EJS_core = "segaMD";
+    window.EJS_gameName = "PapiRium";
+    window.EJS_gameUrl = "./assets/Papirium_Demo.bin";
+    window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 </body>
 </html>
